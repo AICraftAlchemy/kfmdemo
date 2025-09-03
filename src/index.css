@@ -1,0 +1,380 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  }
+
+  code {
+    font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-100;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400;
+  }
+}
+
+@layer components {
+  /* Card with subtle animations - mobile-first */
+  .card {
+    @apply bg-white/80 backdrop-blur-sm rounded-lg sm:rounded-xl md:rounded-2xl shadow-lg shadow-slate-200/50 border border-slate-200/60;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card:hover {
+    @apply shadow-xl shadow-slate-200/60 border-slate-300/60;
+    transform: translateY(-1px);
+  }
+
+  @screen sm {
+    .card:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  /* Stats card with gradient background - mobile-first */
+  .stats-card {
+    @apply bg-gradient-to-br from-white to-slate-50/50 backdrop-blur-sm rounded-lg sm:rounded-xl md:rounded-2xl shadow-lg shadow-slate-200/50 border border-slate-200/60 p-3 sm:p-4 md:p-6;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .stats-card:hover {
+    @apply shadow-xl shadow-slate-200/60 border-slate-300/60;
+    transform: translateY(-2px) scale(1.01);
+  }
+
+  @screen sm {
+    .stats-card:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+  }
+
+  /* Button variants with mobile-first design */
+  .btn-primary {
+    @apply inline-flex items-center px-3 py-2.5 sm:px-4 sm:py-2 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-semibold rounded-lg sm:rounded-xl shadow-lg shadow-emerald-500/25 hover:shadow-xl hover:shadow-emerald-500/40 border-0 text-sm touch-manipulation min-h-[44px] sm:min-h-[36px];
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    @apply from-emerald-600 to-teal-700;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center px-3 py-2.5 sm:px-4 sm:py-2 bg-white text-slate-700 font-semibold rounded-lg sm:rounded-xl shadow-md shadow-slate-200/50 hover:shadow-lg hover:shadow-slate-200/60 border border-slate-200 text-sm touch-manipulation min-h-[44px] sm:min-h-[36px];
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-secondary:hover {
+    transform: translateY(-1px);
+    @apply bg-slate-50 text-slate-800;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center px-3 py-2.5 sm:px-4 sm:py-2 bg-gradient-to-r from-red-500 to-red-600 text-white font-semibold rounded-lg sm:rounded-xl shadow-lg shadow-red-500/25 hover:shadow-xl hover:shadow-red-500/40 border-0 text-sm touch-manipulation min-h-[44px] sm:min-h-[36px];
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-danger:hover {
+    transform: translateY(-1px);
+    @apply from-red-600 to-red-700;
+  }
+
+  .btn-success {
+    @apply inline-flex items-center px-3 py-2.5 sm:px-4 sm:py-2 bg-gradient-to-r from-green-500 to-green-600 text-white font-semibold rounded-lg sm:rounded-xl shadow-lg shadow-green-500/25 hover:shadow-xl hover:shadow-green-500/40 border-0 text-sm touch-manipulation min-h-[44px] sm:min-h-[36px];
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-success:hover {
+    transform: translateY(-1px);
+    @apply from-green-600 to-green-700;
+  }
+
+  .btn-sm {
+    @apply px-2 py-1.5 sm:px-3 sm:py-1 text-xs min-h-[36px] sm:min-h-[28px];
+  }
+
+  /* Table improvements */
+  .table-modern {
+    @apply w-full bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg shadow-slate-200/50 border border-slate-200/60 overflow-hidden;
+  }
+
+  .table-modern th {
+    @apply bg-slate-50/80 px-6 py-4 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider border-b border-slate-200/60;
+  }
+
+  .table-modern td {
+    @apply px-6 py-4 whitespace-nowrap text-sm text-slate-900 border-b border-slate-200/30;
+  }
+
+  .table-modern tr:hover {
+    @apply bg-slate-50/50;
+    transition: background-color 0.2s ease;
+  }
+
+  /* Loading spinner */
+  .loading-spinner {
+    @apply animate-spin h-8 w-8 border-4 border-emerald-200 border-t-emerald-500 rounded-full;
+  }
+
+  /* Form elements - mobile-first */
+  .form-input {
+    @apply w-full px-3 py-3 sm:px-4 sm:py-3 border border-slate-200 rounded-lg sm:rounded-xl shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 bg-white/80 backdrop-blur-sm text-sm sm:text-base min-h-[44px] sm:min-h-[40px] touch-manipulation;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .form-label {
+    @apply block text-sm font-semibold text-slate-700 mb-2;
+  }
+
+  .input {
+    @apply w-full px-3 py-3 sm:px-4 sm:py-3 bg-white border border-slate-200 rounded-lg sm:rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors duration-200 text-sm sm:text-base min-h-[44px] sm:min-h-[40px] touch-manipulation;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent;
+  }
+  
+  .shadow-soft {
+    box-shadow: 0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04);
+  }
+  
+  .shadow-elegant {
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.08), 0 25px 25px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Mobile-specific utilities */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+    @apply touch-manipulation;
+  }
+
+  .mobile-padding {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+
+  .mobile-text {
+    @apply text-sm sm:text-base;
+  }
+
+  .mobile-heading {
+    @apply text-lg sm:text-xl lg:text-2xl;
+  }
+
+  .mobile-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6;
+  }
+
+  .mobile-card {
+    @apply p-4 sm:p-6 rounded-lg sm:rounded-xl;
+  }
+
+  /* Text truncation utilities */
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  /* Mobile-friendly spacing */
+  .space-mobile > * + * {
+    margin-top: 0.5rem;
+  }
+
+  @screen sm {
+    .space-mobile > * + * {
+      margin-top: 0.75rem;
+    }
+  }
+
+  @screen md {
+    .space-mobile > * + * {
+      margin-top: 1rem;
+    }
+  }
+
+  @screen lg {
+    .space-mobile > * + * {
+      margin-top: 1.5rem;
+    }
+  }
+
+  /* Additional mobile utilities */
+  .mobile-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .mobile-container {
+    @apply px-3 sm:px-4 md:px-6 lg:px-8 max-w-7xl mx-auto;
+  }
+
+  .mobile-section {
+    @apply py-4 sm:py-6 md:py-8 lg:py-12;
+  }
+
+  .mobile-gap {
+    @apply gap-3 sm:gap-4 md:gap-6 lg:gap-8;
+  }
+
+  .mobile-rounded {
+    @apply rounded-lg sm:rounded-xl md:rounded-2xl;
+  }
+
+  /* Better text scaling for mobile */
+  .mobile-title {
+    @apply text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold leading-tight;
+  }
+
+  .mobile-subtitle {
+    @apply text-base sm:text-lg md:text-xl font-semibold leading-tight;
+  }
+
+  .mobile-body {
+    @apply text-sm sm:text-base leading-relaxed;
+  }
+
+  .mobile-caption {
+    @apply text-xs sm:text-sm text-slate-600;
+  }
+
+  /* Modal Animations */
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slideUp {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-slideDown {
+    animation: slideDown 0.2s ease-out;
+  }
+
+  .animate-scaleIn {
+    animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .animate-bounce-gentle {
+    animation: bounceGentle 2s ease-in-out infinite;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideDown {
+    from {
+      transform: translateY(-10px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      transform: scale(0.9);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes bounceGentle {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-2px);
+    }
+  }
+
+  /* Modal animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95) translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+}
